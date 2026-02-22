@@ -1,7 +1,7 @@
 .PHONY: all clean test
 
-CPPFLAGS := -std=c++14 -Wall -O3 `pkg-config --cflags botan-2`
-LDFLAGS := `pkg-config --libs botan-2`
+CPPFLAGS := -std=c++20 -Wall -O3 `pkg-config --cflags botan-3`
+LDFLAGS := `pkg-config --libs botan-3`
 OBJS := startradersdecryptor.o
 
 all: startradersdecryptor

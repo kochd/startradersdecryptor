@@ -27,7 +27,7 @@
 #include <botan/cipher_mode.h>
 #include <botan/hex.h>
 #include <botan/pbkdf2.h>
-#include <botan/cmac.h>
+#include <botan/mac.h>
 #include <stdint.h>
 #include <vector>
 
@@ -135,7 +135,7 @@ int main(int argc, char **argv) {
 		Botan::secure_vector<uint8_t> iv = get_iv(cmac_key, pageno);
 		//printf("page #%-3d IV: %s\n", pageno, Botan::hex_encode(iv).c_str());
 
-		std::unique_ptr<Botan::Cipher_Mode> dec = Botan::Cipher_Mode::create("Twofish/XTS/Nopadding", Botan::DECRYPTION);
+		std::unique_ptr<Botan::Cipher_Mode> dec = Botan::Cipher_Mode::create("Twofish/XTS/Nopadding", Botan::Cipher_Dir::DECRYPTION);
 		dec->set_key(xts_key);
 		dec->start(iv);
 		dec->finish(page);
